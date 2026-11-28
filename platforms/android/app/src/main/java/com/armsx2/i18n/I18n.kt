@@ -285,8 +285,8 @@ private val BASE_EN: Map<String, String> = mapOf(
     "about.coreVersion" to "Emulator version",
     "about.device" to "Device",
     "about.androidVersion" to "Android version",
-    "about.repository.title" to "GitHub repository",
-    "about.repository.description" to "Open the source code, releases, and issue tracker.",
+    "about.repository.title" to "Source code (GPL-3)",
+    "about.repository.description" to "The complete source code of PS2 Legend Player, a fork of ARMSX2.",
     "about.build.title" to "Build information",
     "about.hardware.title" to "Device information",
     "about.soc" to "Chipset",
@@ -296,7 +296,7 @@ private val BASE_EN: Map<String, String> = mapOf(
     "about.display" to "Display",
     "about.architecture" to "Architecture",
     "about.pageSize" to "Memory page",
-    "about.pcsx2.title" to "PCSX2 project",
+    "about.pcsx2.title" to "ARMSX2 and PCSX2",
     "about.pcsx2.description" to "PS2 Legend Player is based on ARMSX2 and the PCSX2 emulator, both open source.",
     "about.license.title" to "License",
     "about.license.name" to "GNU General Public License v3",
@@ -309,7 +309,7 @@ private val BASE_EN: Map<String, String> = mapOf(
     // --- drawer About section: external links ---
     "about.section.header" to "About",
     "about.discord" to "Discord",
-    "about.github" to "GitHub",
+    "about.github" to "Source code",
     "about.website" to "Website",
     // Shown when NOTHING on the device claims the link (no browser, no target app) — a silent
     // no-op would leave the user tapping a dead row forever.

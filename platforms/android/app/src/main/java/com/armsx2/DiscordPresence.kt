@@ -324,7 +324,7 @@ object DiscordPresence {
      * true meanwhile: hiding the feature and then revealing it a second later looks broken, while
      * the reverse is invisible on a build that has the SDK.
      */
-    private var helperAvailable = true
+    private var helperAvailable = com.armsx2.legend.LegendFeatures.DISCORD
 
     fun available(): Boolean = helperAvailable
 
@@ -508,7 +508,7 @@ object DiscordPresence {
                     continue
                 }
 
-                helperAvailable = snap.getBoolean(DiscordIpc.DATA_AVAILABLE, true)
+                helperAvailable = com.armsx2.legend.LegendFeatures.DISCORD && snap.getBoolean(DiscordIpc.DATA_AVAILABLE, true)
                 val s = snap.getInt(DiscordIpc.DATA_STATUS, DISABLED)
                 status.value = s
 

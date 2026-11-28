@@ -40,7 +40,9 @@ class BootSplashActivity : ComponentActivity() {
         preview = intent?.getBooleanExtra(BootIntro.EXTRA_PREVIEW, false) == true
         val prefs = getSharedPreferences("ARMSX2", MODE_PRIVATE)
         val bootLogoEnabled = prefs.getBoolean("ui.bootLogo", true)
-        if (!preview && (!bootLogoEnabled || playedThisProcess)) {
+        // PS2 Legend: the bundled intro is ARMSX2's branding, so only a user-chosen intro plays.
+        val hasCustomIntro = BootIntro.customFile(this).length() > 0L
+        if (!hasCustomIntro || (!preview && (!bootLogoEnabled || playedThisProcess))) {
             launchMainAndFinish()
             return
         }

@@ -43,8 +43,9 @@ import com.armsx2.ui.settings.ControllerAutoScroll
 import com.armsx2.ui.settings.LocalSettingsScrollState
 import com.armsx2.ui.settings.controllerFocusable
 
-private const val RepositoryUrl = "https://github.com/ARMSX2/ARMSX2"
-private const val Pcsx2RepositoryUrl = "https://github.com/PCSX2/pcsx2"
+// PS2 Legend: the first card is this fork's source (the GPL offer); the second credits ARMSX2.
+private const val RepositoryUrl = com.armsx2.legend.LegendFeatures.SOURCE_URL
+private const val Pcsx2RepositoryUrl = "https://github.com/ARMSX2/ARMSX2"
 
 @Composable
 fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
@@ -122,7 +123,7 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                         if (compact) {
                             ProjectCard(
                                 title = str("about.repository.title"),
-                                repository = "ARMSX2/ARMSX2",
+                                repository = "samuelgenio/ps2-legend-player",
                                 description = str("about.repository.description"),
                                 glyph = "⌘",
                                 controllerId = "about.repository",
@@ -130,7 +131,7 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                             )
                             ProjectCard(
                                 title = str("about.pcsx2.title"),
-                                repository = "PCSX2/pcsx2",
+                                repository = "ARMSX2/ARMSX2 · PCSX2/pcsx2",
                                 description = str("about.pcsx2.description"),
                                 glyph = "PS2",
                                 secondary = true,
@@ -141,7 +142,7 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 ProjectCard(
                                     title = str("about.repository.title"),
-                                    repository = "ARMSX2/ARMSX2",
+                                    repository = "samuelgenio/ps2-legend-player",
                                     description = str("about.repository.description"),
                                     glyph = "⌘",
                                     modifier = Modifier.weight(1f),
@@ -150,7 +151,7 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                                 )
                                 ProjectCard(
                                     title = str("about.pcsx2.title"),
-                                    repository = "PCSX2/pcsx2",
+                                    repository = "ARMSX2/ARMSX2 · PCSX2/pcsx2",
                                     description = str("about.pcsx2.description"),
                                     glyph = "PS2",
                                     modifier = Modifier.weight(1f),

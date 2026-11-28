@@ -99,7 +99,7 @@ fun EmulationMenuScreen(viewModel: EmulationMenuViewModel = viewModel()) {
     // menu opens there, whether it was opened for the question or was already open.
     val hostStatus by com.armsx2.remoteplay.RemotePlayHost.status
     val asking = hostStatus is com.armsx2.remoteplay.RemotePlayHost.Status.Asking
-    LaunchedEffect(asking) { if (asking) friendsOpen = true }
+    LaunchedEffect(asking) { if (asking && com.armsx2.legend.LegendFeatures.FRIENDS_MENU) friendsOpen = true }
     val closeMenu: () -> Unit = remember(viewModel, scope) {
         {
             if (!dismissing) {
@@ -648,6 +648,7 @@ private fun MenuHeader(
         // Friends, in the header where it is always visible, with the online count on it. Shown
         // even where Discord is not available: remote play hosting lives behind it too, and
         // hosting does not need Discord. The Discord parts inside hide themselves there.
+        if (com.armsx2.legend.LegendFeatures.FRIENDS_MENU) {
         Spacer(Modifier.width(8.dp))
         Surface(
             onClick = onOpenFriends,
@@ -666,6 +667,7 @@ private fun MenuHeader(
                     glyphSize = 19.sp,
                 )
             }
+        }
         }
     }
 }
@@ -703,7 +705,7 @@ private fun SessionPane(state: EmulationMenuUiState, viewModel: EmulationMenuVie
             MenuAction(str("bugreport.menu.title"), str("bugreport.menu.detail"), "⚑", null) {
                 com.armsx2.ui.bugreport.BugReportFlow.openInGame(context)
             },
-        ) + arcadeActions(viewModel) + listOf(
+        ).filter { com.armsx2.legend.LegendFeatures.BUG_REPORTS || it.glyph != "⚑" } + arcadeActions(viewModel) + listOf(
             MenuAction(str("action.close"), MainActivityRuntime.currentGame.value?.title.orEmpty(), "■", Danger) {
                 MainActivityRuntime.closeGame()
             },

@@ -210,6 +210,7 @@
         -->
         <activity
             android:name="com.discord.socialsdk.AuthenticationActivity"
+            android:enabled="false"
             android:process=":discord"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:launchMode="singleTask"

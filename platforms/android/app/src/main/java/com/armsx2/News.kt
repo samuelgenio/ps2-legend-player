@@ -85,6 +85,7 @@ object News {
 
     /** Blocking. Call from a background dispatcher. Null only when there is neither network nor cache. */
     fun fetch(context: Context, forceRefresh: Boolean = false): Result? {
+        if (!com.armsx2.legend.LegendFeatures.NEWS) return null
         val cache = File(cacheDir(context), CACHE_FILE)
         if (!forceRefresh && cache.isFile &&
             (System.currentTimeMillis() - cache.lastModified()) < CACHE_TTL_MS

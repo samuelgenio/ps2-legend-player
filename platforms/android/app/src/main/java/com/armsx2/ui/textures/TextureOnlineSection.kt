@@ -147,11 +147,14 @@ fun TextureOnlineSection(
             ) { Text(str("textures.browser.open"), fontWeight = FontWeight.SemiBold) }
             Spacer(Modifier.height(4.dp))
             // Packs are submitted over Discord; there is no public repo to link to.
+            // PS2 Legend: that Discord is ARMSX2's, so the fork does not link to it.
+            if (com.armsx2.legend.LegendFeatures.DISCORD) {
             val contact = { uriHandler.openUri(com.armsx2.navigation.DiscordUrl) }
             TextButton(
                 onClick = contact,
                 modifier = Modifier.controllerFocusable("tex.contribute", onConfirm = contact),
             ) { Text(str("textures.online.submitDiscord")) }
+            }
             if (fromCache) {
                 Spacer(Modifier.height(6.dp))
                 Text(

@@ -228,6 +228,7 @@ object OnlineIcons {
 
     /** Keeps the last answer when the counter can't be reached. */
     suspend fun refreshPopular() {
+        if (!com.armsx2.legend.LegendFeatures.ICON_STATS) return
         val list = withContext(Dispatchers.IO) {
             val conn = open(STATS + "popular") ?: return@withContext null
             try {
@@ -246,6 +247,7 @@ object OnlineIcons {
     /** Tells the counter which icons the player downloaded on purpose: their hashes, nothing else.
      *  One request however many; nothing is retried or kept if it fails. */
     private fun reportDownloads(hashes: List<String>) {
+        if (!com.armsx2.legend.LegendFeatures.ICON_STATS) return
         val body = hashes.take(100).joinToString("\n").toByteArray()
         // The body goes out in configure: the redirect helper reads the response right after it.
         val conn = open(STATS + "hit", method = "POST") {
