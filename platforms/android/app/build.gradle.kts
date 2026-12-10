@@ -480,3 +480,15 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+
+// Envio para a Play Store (faixa de teste interno), usado por scripts/release.mjs. Sem a credencial
+// da conta de serviço o plugin nem é aplicado, e o build fica igual.
+val playCredentialsFile = rootProject.file("play-service-account.json")
+if (playCredentialsFile.exists()) {
+    apply(plugin = "com.github.triplet.play")
+    extensions.configure<com.github.triplet.gradle.play.PlayPublisherExtension> {
+        serviceAccountCredentials.set(playCredentialsFile)
+        track.set("internal")
+        defaultToAppBundles.set(true)
+    }
+}

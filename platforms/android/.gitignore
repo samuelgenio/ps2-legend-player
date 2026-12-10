@@ -58,3 +58,6 @@ app/src/main/cpp/3rdparty/shaderc/third_party/spirv-tools/
 
 # CI PGO profile for the nightly (build-release recipe uses this)
 !pgo/armsx2.profdata
+
+# Credencial da conta de serviço da Play Store (scripts/release.mjs)
+play-service-account.json

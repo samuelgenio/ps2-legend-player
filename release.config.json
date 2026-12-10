@@ -1,0 +1,22 @@
+{
+  "appName": "PS2 Legend Player",
+  "androidDir": "platforms/android",
+  "version": {
+    "file": "platforms/android/gradle.properties",
+    "format": "properties",
+    "nameKey": "armsx2.versionName",
+    "codeKey": "armsx2.versionCode"
+  },
+  "prebuild": [],
+  "bundleTask": ":app:bundlePlayRelease -Parmsx2.cmakeVersion=3.31.12",
+  "publishTask": ":app:publishPlayReleaseBundle -Parmsx2.cmakeVersion=3.31.12",
+  "aab": "platforms/android/app/build/outputs/bundle/playRelease/app-play-release.aab",
+  "keystoreProperties": "platforms/android/armsx2_keystore.properties",
+  "playCredentials": "platforms/android/play-service-account.json",
+  "playNotesFile": "platforms/android/app/src/main/play/release-notes/pt-BR/default.txt",
+  "notesDir": "release-notes",
+  "tagPrefix": "player-v",
+  "notesBaseRef": "upstream/master",
+  "releaseBranches": ["ps2-legend"],
+  "ignoreDirty": []
+}
