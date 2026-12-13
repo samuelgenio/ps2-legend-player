@@ -63,7 +63,7 @@ object DriverUpdateOffer {
 
     /** Looks for an offer, once per process. Call when the library is on screen with no game running. */
     fun lookOnce(context: Context) {
-        if (looked) return
+        if (!BuildConfig.EXTERNAL_DRIVERS || looked) return
         looked = true
         if (!due(MainActivityRuntime.prefs.getInt(KEY_SETTLED_VERSION, 0), BuildConfig.VERSION_CODE)) return
         val app = context.applicationContext

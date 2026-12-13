@@ -287,6 +287,9 @@ android {
             // so the real updater + REQUEST_INSTALL_PACKAGES live in src/github and this stays
             // false for play (which uses the src/play no-op stub).
             buildConfigField("boolean", "IN_APP_UPDATER", "true")
+            // Downloaded or imported GPU drivers. Github flavor only: they are .so files, and Play
+            // forbids loading executable code from outside the store.
+            buildConfigField("boolean", "EXTERNAL_DRIVERS", "true")
             // LSFG frame generation. Github flavor only, for two independent reasons: the
             // upstream project's consumer app is licensed "No Play Store", and the feature
             // only works when the user supplies their own Lossless.dll, which is not a shape
@@ -299,6 +302,7 @@ android {
             dimension = "store"
             buildConfigField("boolean", "STORAGE_ALL_FILES", "false")
             buildConfigField("boolean", "IN_APP_UPDATER", "false")
+            buildConfigField("boolean", "EXTERNAL_DRIVERS", "false")
             buildConfigField("boolean", "LSFG", "false")
             externalNativeBuild { cmake { arguments += "-DARMSX2_ENABLE_LSFG=OFF" } }
         }

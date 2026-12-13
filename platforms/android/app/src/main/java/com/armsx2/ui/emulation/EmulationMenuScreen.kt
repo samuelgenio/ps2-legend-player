@@ -900,7 +900,7 @@ private fun GraphicsPane(state: EmulationMenuUiState, viewModel: EmulationMenuVi
     // Restart, since renderer + driver changes only take effect on renderer init.
     // For OpenGL the "custom driver" is ANGLE (GLES-on-Vulkan), same picker shape.
     if (settings.output.renderer == "vulkan") {
-        com.armsx2.ui.common.DriverManagerSection()
+        if (com.armsx2.BuildConfig.EXTERNAL_DRIVERS) com.armsx2.ui.common.DriverManagerSection()
     } else if (settings.output.renderer == "opengl") {
         com.armsx2.ui.common.AngleDriverSection(settings.display.useAngleOpenGL) { on ->
             viewModel.updateSettings { it.copy(display = it.display.copy(useAngleOpenGL = on)) }

@@ -43,8 +43,10 @@ fun RendererBackendSection(state: MutableState<Settings>) {
     )
 
     if (settings.output.renderer == "vulkan") {
-        SettingsDivider()
-        com.armsx2.ui.common.DriverManagerSection()
+        if (com.armsx2.BuildConfig.EXTERNAL_DRIVERS) {
+            SettingsDivider()
+            com.armsx2.ui.common.DriverManagerSection()
+        }
     } else if (settings.output.renderer == "opengl") {
         // OpenGL's "custom driver" is ANGLE — the GL analogue of the Vulkan driver list.
         SettingsDivider()

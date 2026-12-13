@@ -217,6 +217,7 @@ object CustomDriver {
      *  release list can't be read. Blocks on the network: call it from Dispatchers.IO. GitHub lists
      *  releases newest first, and a source's list order is kept. */
     fun fetchSetupOffer(renderer: String?): RemoteDriver? {
+        if (!BuildConfig.EXTERNAL_DRIVERS) return null
         val src = setupSource(renderer) ?: return null
         return fetchSource(src, "ARMSX2/" + runCatching { NativeApp.getBuildVersion() }.getOrNull().orEmpty().ifEmpty { "dev" })
             .firstOrNull()
@@ -368,8 +369,10 @@ object CustomDriver {
 
     /** Enumerate installed drivers. Skips dirs that don't have a
      *  meta.json or whose .so file is missing — those are mid-install
-     *  or corrupted and the user can re-download. */
+     *  or corrupted and the user can re-download. Empty on the Play build, which runs on the
+     *  system driver only, even if an earlier version left a driver on disk. */
     fun listInstalled(context: Context): List<InstalledDriver> {
+        if (!BuildConfig.EXTERNAL_DRIVERS) return emptyList()
         val root = driversRoot(context)
         val dirs = root.listFiles { f -> f.isDirectory } ?: return emptyList()
         return dirs.mapNotNull { dir ->
@@ -417,6 +420,7 @@ object CustomDriver {
      *  callers can detect "I had drivers shown a moment ago, now
      *  nothing" by tracking the previous size. */
     fun fetchRemote(renderer: String?): List<RemoteDriver> {
+        if (!BuildConfig.EXTERNAL_DRIVERS) return emptyList()
         val userAgent = "ARMSX2/" + runCatching {
             NativeApp.getBuildVersion()
         }.getOrNull().orEmpty().ifEmpty { "dev" }
@@ -512,6 +516,7 @@ object CustomDriver {
         remote: RemoteDriver,
         onProgress: ((Long, Long) -> Unit)? = null,
     ): InstalledDriver? {
+        if (!BuildConfig.EXTERNAL_DRIVERS) return null
         val userAgent = "ARMSX2/" + runCatching {
             NativeApp.getBuildVersion()
         }.getOrNull().orEmpty().ifEmpty { "dev" }
@@ -538,6 +543,7 @@ object CustomDriver {
      *  the URI's last segment so re-importing the same file is
      *  idempotent. */
     fun installFromUri(context: Context, uri: Uri): InstalledDriver? {
+        if (!BuildConfig.EXTERNAL_DRIVERS) return null
         val filename = uri.lastPathSegment?.substringAfterLast('/')?.substringAfterLast(':')
             ?: "imported_driver.zip"
         val id = makeId("local", filename)

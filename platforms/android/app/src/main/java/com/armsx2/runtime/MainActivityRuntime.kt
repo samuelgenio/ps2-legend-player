@@ -2427,7 +2427,8 @@ open class MainActivityRuntime : ComponentActivity() {
         // probe as above, and re-asserted each launch like it.
         runCatching {
             kr.co.iefriends.pcsx2.NativeApp.setMaliSX2Offered(
-                com.armsx2.CustomDriver.offersMaliSX2(com.armsx2.GpuInfo.rendererName()),
+                com.armsx2.BuildConfig.EXTERNAL_DRIVERS &&
+                    com.armsx2.CustomDriver.offersMaliSX2(com.armsx2.GpuInfo.rendererName()),
             )
         }
 

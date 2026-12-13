@@ -84,6 +84,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
         // The page is for a player still on the system driver, on a GPU one of our drivers is built
         // for. Decided once here: installing the driver must not take the page away under the player.
         val driverSource = CustomDriver.setupOfferLabel(renderer)
+            ?.takeIf { com.armsx2.BuildConfig.EXTERNAL_DRIVERS }
             ?.takeIf { runCatching { ConfigStore.loadGlobal().output.customDriverId.isBlank() }.getOrDefault(true) }
         val steps = if (driverSource != null) SetupStep.entries.toList() else SetupStep.entries - SetupStep.Driver
         state.value = state.value.copy(
