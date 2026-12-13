@@ -161,6 +161,15 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                                 )
                             }
                         }
+                        ProjectCard(
+                            title = str("about.privacy.title"),
+                            repository = "asconn.com.br",
+                            description = str("about.privacy.description"),
+                            glyph = "i",
+                            modifier = Modifier.fillMaxWidth(),
+                            controllerId = "about.privacy",
+                            onOpen = { uriHandler.openUri(com.armsx2.legend.LegendFeatures.PRIVACY_URL) },
+                        )
                         // The GPL asks for ARMSX2's own license in the app (copyright, no warranty, where to
                         // read it), and the libraries' licenses ask for their notices to come with it.
                         val license: @Composable (Modifier) -> Unit = { cardModifier ->

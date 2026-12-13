@@ -298,6 +298,8 @@ private val BASE_EN: Map<String, String> = mapOf(
     "about.pageSize" to "Memory page",
     "about.pcsx2.title" to "ARMSX2 and PCSX2",
     "about.pcsx2.description" to "PS2 Legend Player is based on ARMSX2 and the PCSX2 emulator, both open source.",
+    "about.privacy.title" to "Privacy policy",
+    "about.privacy.description" to "What PS2 Legend Player accesses, and what stays on your device.",
     "about.license.title" to "License",
     "about.license.name" to "GNU General Public License v3",
     "about.license.description" to "PS2 Legend Player is free software: you can share and change it under the GNU General Public License, version 3 or later. It comes with no warranty.",

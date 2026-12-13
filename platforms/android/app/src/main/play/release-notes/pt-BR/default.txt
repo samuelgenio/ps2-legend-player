@@ -1,0 +1,1 @@
+Primeira versão do PS2 Legend Player, o emulador usado pelo catálogo PS2 Legend para jogar seus próprios jogos no celular. Não inclui BIOS nem jogos.

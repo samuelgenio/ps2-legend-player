@@ -27,4 +27,7 @@ object LegendFeatures {
 
     /** This fork's source code, as the GPL requires the app to point to it. */
     const val SOURCE_URL = "https://github.com/samuelgenio/ps2-legend-player"
+
+    /** Privacy policy. Google Play asks for it inside the app as well as on the store page. */
+    const val PRIVACY_URL = "https://asconn.com.br/app/privacy_policy_ps2_legend_player.html"
 }

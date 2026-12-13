@@ -1159,6 +1159,8 @@
  "about.pageSize": "Página de memória",
  "about.pcsx2.title": "ARMSX2 e PCSX2",
  "about.pcsx2.description": "O PS2 Legend Player é baseado no ARMSX2 e no emulador PCSX2, ambos de código aberto.",
+ "about.privacy.title": "Política de privacidade",
+ "about.privacy.description": "O que o PS2 Legend Player acessa e o que fica só no seu aparelho.",
  "about.license.title": "Licença",
  "about.license.name": "Licença Pública Geral GNU v3",
  "about.license.description": "O PS2 Legend Player é software livre: você pode compartilhá-lo e modificá-lo sob a Licença Pública Geral GNU, versão 3 ou posterior. Ele é fornecido sem nenhuma garantia.",
